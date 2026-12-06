@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mindnest</title>
+<style>
+:root{--bg:#0e0d18;--card:#19172e;--card2:#221f3d;--ink:#f4f3ff;--mut:#a09dc9;--acc:#8b7bff;--acc2:#ff7ab6;--bad:#ff6b8b;--line:#2c2950;--r:18px;color-scheme:dark}
+@media (prefers-color-scheme:light){html:not(.dark){--bg:#f5f4fc;--card:#fff;--card2:#f0eefc;--ink:#1a1833;--mut:#6b6893;--line:#e4e2f5;color-scheme:light}}
+html.light{--bg:#f5f4fc;--card:#fff;--card2:#f0eefc;--ink:#1a1833;--mut:#6b6893;--line:#e4e2f5;color-scheme:light}
+html.dark{--bg:#0e0d18;--card:#19172e;--card2:#221f3d;--ink:#f4f3ff;--mut:#a09dc9;--line:#2c2950;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--bg)}
+.brand{font-weight:800;font-size:20px}
+main{padding:0 16px;max-width:640px;margin:0 auto}
+h1{font-size:26px;margin:8px 0 4px;letter-spacing:-.5px}
+h2{font-size:15px;margin:22px 4px 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+h3{font-size:15px;margin:18px 0 6px}
+p{margin:0}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.hint{font-size:13px;color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;display:grid;gap:10px}
+.card.soft{background:var(--card2)}
+.card p{white-space:pre-wrap;word-break:break-word}
+textarea,input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--acc)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--bad)}
+.icon{background:none;border:0;font-size:18px;padding:6px;border-radius:10px;cursor:pointer}
+.ghost-ic{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:18px;color:var(--ink);cursor:pointer}
+.acts{display:flex;gap:6px;align-items:center}
+.big{width:100%;text-align:left;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:24px;padding:24px;font:inherit;font-size:22px;font-weight:800;display:grid;gap:6px;cursor:pointer;box-shadow:0 12px 30px rgba(139,123,255,.35)}
+.big small{font-size:14px;font-weight:500;opacity:.92}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;color:var(--ink);display:grid;gap:2px;cursor:pointer;font:inherit}
+.tile .ic{font-size:26px}
+.tile small{color:var(--mut)}
+.listrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;margin-bottom:8px}
+.listrow .ic{font-size:24px}
+.listrow b{flex:1}
+.listrow small{color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip i{font-style:normal;opacity:.7;margin-left:4px}
+.fhead{display:flex;gap:12px;align-items:center}
+.fhead>div{min-width:0}
+.fhead b{display:block;word-break:break-word}
+.thumb{width:56px;height:56px;border-radius:12px;background:var(--card2);display:grid;place-items:center;overflow:hidden;flex:0 0 auto;font-size:24px}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb.wide{width:100%;height:auto;aspect-ratio:9/16;max-height:420px}
+.thumb.wide video{height:100%;object-fit:contain;background:#000}
+.drop{display:grid;place-items:center;gap:4px;text-align:center;border:2px dashed var(--acc);border-radius:var(--r);padding:26px;cursor:pointer;font-weight:700;background:var(--card)}
+.drop small{font-weight:400;color:var(--mut)}
+.link{color:var(--acc);font-weight:600;word-break:break-all;text-decoration:none}
+.badge{background:var(--acc2);color:#fff;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;flex:0 0 auto}
+.pin{font-size:13px;color:var(--acc2);font-weight:700}
+.done{text-decoration:line-through;opacity:.55}
+.check{background:none;border:0;font-size:24px;padding:0;cursor:pointer}
+.wish{grid-template-columns:auto 1fr auto;align-items:center}
+.grow{min-width:0}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.share{border-left:3px solid var(--acc2);padding-left:10px}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-left:4px}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--acc2),var(--acc));transition:transform 4s ease-in-out;margin:10px auto}
+.orb.in{transform:scale(1.5)}
+.orb.out{transform:scale(.75)}
+details summary{cursor:pointer;padding:4px 0}
+.hstage{height:400px;min-height:0}
+.mbub{position:absolute;left:50%;top:50%;width:96px;min-height:88px;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;display:grid;place-items:center;align-content:center;gap:2px;padding:8px 4px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:3}
+.mbub span{font-size:24px;line-height:1}
+.mbub small{font-size:12px;color:var(--mut);text-align:center;line-height:1.2}
+.stage{position:relative;height:52vh;min-height:300px;border-radius:24px;background:radial-gradient(circle at 50% 50%,var(--card2),transparent 72%);overflow:hidden;margin-top:8px}
+.lines{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.lines line{stroke:var(--acc);stroke-opacity:.45;stroke-width:2;stroke-dasharray:4 6}
+.core{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--acc2),var(--acc));color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;box-shadow:0 0 40px rgba(139,123,255,.5);animation:glow 4s ease-in-out infinite;z-index:2}
+@keyframes glow{50%{box-shadow:0 0 70px rgba(139,123,255,.85)}}
+#bubs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.bub{position:absolute;left:50%;top:50%;max-width:160px;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.25),opacity .6s;word-break:break-word;text-align:center}
+.bub.show{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:1}
+.bub.gone{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 70px)) scale(.4);opacity:0;transition:transform 1.2s ease,opacity 1.2s ease}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--mut);display:grid;justify-items:center;font:inherit;cursor:pointer;position:relative;padding:4px 0}
+nav button span{font-size:20px;line-height:1.2}
+nav button small{font-size:11px}
+nav button.on{color:var(--acc)}
+nav i{position:absolute;top:0;left:calc(50% + 6px);background:var(--acc2);color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:0 6px;font-weight:700}
+#sheet{position:fixed;inset:0;z-index:10}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));display:grid;gap:12px;animation:up .25s ease}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom));background:var(--card2);border:1px solid var(--line);padding:10px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw}
+#toast button{background:none;border:0;color:var(--acc);font:inherit;font-weight:800;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#6b5ce7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mindnest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🧠 Mindnest</div>
+  <div class="acts"><button class="ghost-ic" data-act="nav" data-to="search" aria-label="Search">🔎</button><button class="ghost-ic" data-act="settings" aria-label="Settings">⚙️</button></div>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="toast" hidden></div>
+<div id="sheet" hidden></div>
+
+<script>
+/* ---------- Data: sections, rooms, rules ---------- */
+const SECTIONS=[
+{id:'ideas',name:'Ideas',icon:'💡',subs:['Startups','Creative','Random']},
+{id:'future',name:'Future',icon:'🔭',subs:['1 year','5 years','Someday']},
+{id:'learning',name:'Learning',icon:'📚',subs:['General','Language','Tech']},
+{id:'courses',name:'Courses',icon:'🎓',subs:['In progress','Done','Certificates']},
+{id:'skills',name:'Skills',icon:'🛠️',subs:['Practicing','Want to learn']},
+{id:'health',name:'Health',icon:'💪',subs:['Fitness','Food','Sleep','Mental']},
+{id:'wishlist',name:'Wishlist',icon:'🛍️',subs:['Must have','Nice to have','Someday']},
+{id:'clothes',name:'Clothes',icon:'👕',subs:['Outfits','Shopping','Wardrobe']},
+{id:'hobbies',name:'Hobbies',icon:'🎨',subs:['Art','Music','Outdoors']},
+{id:'books',name:'Books',icon:'📖',subs:['To read','Reading','Finished','Quotes']},
+{id:'movies',name:'Movies & TV',icon:'🎬',subs:['To watch','Watching','Watched']},
+{id:'edits',name:'Fav Edits',icon:'✨',subs:['Transitions','Aesthetic','Templates','FYP']},
+{id:'work',name:'Work Docs',icon:'💼',subs:['Documents','Clients','Finance']},
+{id:'uni',name:'Uni',icon:'🏫',subs:['Lectures','Assignments','Coursework']},
+{id:'life',name:'Life Skills',icon:'🏡',subs:['Money','Home','Routine']},
+{id:'psych',name:'Psychology',icon:'🧠',subs:['Theory','Self','Notes','ADHD']},
+{id:'readwhen',name:'Read this when',icon:'📌',subs:['Exams','Feeling low','Overwhelmed','Before sleep','Work stress']}
+];
+/* Four rooms instead of seventeen boxes */
+const ROOMS=[
+{id:'learn',name:'Learn & Grow',icon:'🌱',desc:'Learning, courses, skills, uni, future',secs:['learning','courses','skills','uni','future']},
+{id:'create',name:'Ideas & Fun',icon:'✨',desc:'Ideas, hobbies, fav edits',secs:['ideas','hobbies','edits']},
+{id:'stuff',name:'Stuff',icon:'🛍️',desc:'Clothes, books, movies, work docs',secs:['clothes','books','movies','work']}
+];
+const ME_SECS=['health','psych','life','readwhen'];
+
+const RULES={
+ideas:['idea','what if','maybe','concept','startup','app'],
+future:['future','someday','dream','goal','5 years','next year','plan','vision'],
+learning:['learn','study','tutorial','how to','lesson','language','english','explain'],
+courses:['course','udemy','coursera','certificate','bootcamp','class'],
+skills:['skill','practice','drill','technique','improve'],
+health:['gym','workout','diet','sleep','health','doctor','fitness','meditation','protein','water'],
+wishlist:['buy','want','wish','price','cart','gift'],
+clothes:['outfit','shirt','jacket','shoes','hoodie','clothes','fit check','wardrobe','pants'],
+hobbies:['hobby','paint','draw','guitar','photo','garden','cooking'],
+books:['book','novel','chapter','author','reading','quote','pdf','epub'],
+movies:['movie','film','tv show','series','episode','netflix','anime'],
+edits:['edit','capcut','transition','aesthetic','template','preset','fyp','tiktok','reel'],
+work:['work','client','meeting','invoice','contract','proposal','report','budget','docx','xlsx','pptx'],
+uni:['uni','university','lecture','assignment','exam','module','coursework','kh4','milestone'],
+life:['life skill','laundry','routine','habit','money','rent','home'],
+psych:['psych','anxiety','emotion','therapy','cbt','bias','brain','mind','mental','adhd','feel']
+};
+const DUMPS={
+  feel:{l:'🫠 Feelings',p:'How do I feel right now? Name it, even roughly. One feeling per line.',sub:'Self'},
+  nervous:{l:'😰 What makes me nervous',p:'What is making me nervous? Write every worry, one per line. Big or small.',sub:'Notes'},
+  bad:{l:'🌧️ Bad thoughts',p:'Dump the negative thoughts here, one per line. Thoughts are not facts. Get them out of your head first.',sub:'Notes'}
+};
+const PROMPTS=['What went okay today, even a little?','What is one thing I am avoiding, and why?','What would I say to a friend feeling this way?','What is in my control right now?','What do I need tonight?'];
+const EST=[15,30,60,120];
+const BUDGET=360;
+const PL_TABS=[['today','Today'],['tomorrow','Tomorrow'],['later','Later'],['goals','Goals'],['habits','Habits']];
+const MOVE=[['today','Today'],['tomorrow','Tomorrow'],['week','This week'],['someday','Someday']];
+const navOf={home:'home',dump:'home',breathe:'home',plan:'plan',rooms:'rooms',room:'rooms',section:'rooms',me:'rooms',inbox:'inbox',more:'more',videos:'more',wish:'more',search:'more'};
+
+const KEY='mindnest.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const fsize=b=>!b?'':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
+const fmtMin=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m';
+const dk=(off=0)=>{const d=new Date(); d.setDate(d.getDate()+off); return d.toLocaleDateString('en-CA');};
+const secOf=id=>SECTIONS.find(s=>s.id===id);
+const subsOf=id=>(S.subs[id]||[]);
+
+/* ---------- State ---------- */
+let S, db=null;
+let V={view:'home',sec:null,sub:'All',vf:'all',pl:'today',room:null};
+let undoItem=null, tT=null, TIMERS=[], TC=null, FT={left:1500,run:false,t:null};
+let DUMP={items:[],rv:-1,done:false}, DUMP_T=null;
+
+function freshState(){
+  const subs={}; SECTIONS.forEach(s=>subs[s.id]=[...s.subs]);
+  return {thoughts:[],items:[],subs,theme:'system',cur:'EGP',tasks:[],goals:[],habits:[],checkins:[],body:{},timechecks:[],lastDay:null,parked:[],worryTime:'20:00',routines:defaultRoutines(),roles:defaultRoles(),nowRole:'student',prayers:{}};
+}
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast('Storage is full. Make a backup in Settings.'); } }
+
+/* ---------- Auto-sorter (runs on the phone, no AI service) ---------- */
+function suggest(text='',mime='',name=''){
+  const t=(text+' '+name).toLowerCase();
+  let best=null,score=0;
+  for(const [sec,words] of Object.entries(RULES)){
+    let s=0; for(const w of words) if(t.includes(w)) s++;
+    if(s>score){score=s;best=sec;}
+  }
+  const confident=score>0;
+  if(!best){
+    if(/^video/.test(mime)) best='edits';
+    else if(/pdf|epub/.test(mime)) best='books';
+    else if(/word|sheet|presentation|officedocument/.test(mime)) best='work';
+    else if(/^image/.test(mime)) best='hobbies';
+    else best='ideas';
+  }
+  let sub=subsOf(best)[0]||'';
+  for(const x of subsOf(best)) if(t.includes(x.toLowerCase())){sub=x;break;}
+  return {sec:best,sub,confident};
+}
+
+/* ---------- Files (IndexedDB, stays on the phone) ---------- */
+function dbOpen(){
+  return new Promise((res,rej)=>{
+    if(!('indexedDB' in window)) return rej();
+    const r=indexedDB.open('mindnest',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('files');
+    r.onsuccess=()=>{db=r.result;res();};
+    r.onerror=()=>rej(r.error);
+  });
+}
+function putFile(key,blob){
+  return new Promise((res,rej)=>{
+    if(!db) return rej();
+    const tx=db.transaction('files','readwrite');
+    tx.objectStore('files').put(blob,key);
+    tx.oncomplete=res; tx.onerror=()=>rej(tx.error);
+  });
+}
+function getFile(key){
+  return new Promise(res=>{
+    if(!db||!key) return res(null);
+    const r=db.transaction('files').objectStore('files').get(key);
+    r.onsuccess=()=>res(r.result||null); r.onerror=()=>res(null);
+  });
+}
+function delFile(key){ if(db&&key){ try{db.transaction('files','readwrite').objectStore('files').delete(key);}catch(e){} } }
+function clearFiles(){ if(db){ try{db.transaction('files','readwrite').objectStore('files').clear();}catch(e){} } }
+
+/* ---------- Helpers ---------- */
+function countSec(id){
+  return S.thoughts.filter(t=>t.sec===id).length + S.items.filter(i=>i.sec===id&&i.kind!=='wish'&&i.placed!==false).length;
+}
+function platOf(i){
+  const u=(i.url||'').toLowerCase();
+  if(i.kind==='file') return 'File';
+  if(u.includes('tiktok')) return 'TikTok';
+  if(u.includes('instagram')) return 'Instagram';
+  if(u.includes('youtu')) return 'YouTube';
+  if(u.includes('facebook')||u.includes('fb.')) return 'Facebook';
+  return 'Link';
+}
+function secOpts(sel){ return SECTIONS.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${s.icon} ${esc(s.name)}</option>`).join(''); }
+function subOpts(sec,sel){ return subsOf(sec).map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join(''); }
+function findEntry(id){ return [...S.thoughts,...S.items].find(x=>x.id===id); }
+function streakOf(h){ let n=0; for(let o=0;o>-400;o--){ const k=dk(o); if(h.done&&h.done[k]) n++; else if(o<0) break; } return n; }
+function stopTimers(){ TIMERS.forEach(clearInterval); TIMERS=[]; }
+function rollover(){
+  const today=dk(0);
+  if(S.lastDay===today) return;
+  if(S.lastDay) S.tasks.forEach(t=>{ if(t.day==='tomorrow') t.day='today'; else if(t.day==='today'&&!t.done) t.carried=true; });
+  (S.routines||[]).forEach(r=>r.steps.forEach(x=>{x.done=false;x.skip=false;}));
+  S.lastDay=today; save();
+}
+
+/* ---------- Cards ---------- */
+function card(e){
+  const s=secOf(e.sec)||SECTIONS[0];
+  let body='';
+  if(e.kind==='thought'){
+    body=`${e.dump?`<small class="mut">${esc(dumpInfo(e.dump).l)}</small>`:''}<p class="${e.done?'done':''}">${esc(e.text)}</p>`;
+  }else if(e.kind==='video'){
+    body=`<a class="link" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)} ↗</a>${e.note?`<small class="mut">${esc(e.note)}</small>`:''}`;
+  }else{
+    body=`<div class="fhead"><div class="thumb" data-thumb="${e.fileKey||''}" data-mime="${esc(e.mime)}"></div><div><b>${esc(e.name)}</b><small class="mut">${fsize(e.size)}</small></div></div>`;
+  }
+  return `<article class="card">
+    ${e.pinned?'<span class="pin">📌 Pinned</span>':''}
+    ${body}
+    <div class="row2">
+      <select data-chg="sec" data-id="${e.id}" aria-label="Room">${secOpts(e.sec)}</select>
+      <select data-chg="sub" data-id="${e.id}" aria-label="Subsection">${subOpts(e.sec,e.sub)}</select>
+    </div>
+    <div class="row"><small class="mut">${s.icon} ${fmt(e.ts)}</small>
+      <span class="acts">
+        ${e.kind==='thought'?`<button class="icon" data-act="toggle-done" data-id="${e.id}" aria-label="Mark done">${e.done?'↩️':'✅'}</button>
+        <button class="icon" data-act="pin" data-id="${e.id}" aria-label="Pin">📌</button>`:''}
+        <button class="icon" data-act="del" data-id="${e.id}" aria-label="Delete">🗑️</button>
+      </span></div>
+  </article>`;
+}
+function wishCard(w){
+  return `<article class="card wish">
+    <button class="check" data-act="wish-bought" data-id="${w.id}" aria-label="Bought">${w.bought?'✅':'⬜'}</button>
+    <div class="grow"><b class="${w.bought?'done':''}">${esc(w.name)}</b>
+      <small class="mut">${w.price?Number(w.price).toLocaleString()+' '+esc(S.cur):'No price'}${w.link?` · <a class="link" href="${esc(w.link)}" target="_blank" rel="noopener">link ↗</a>`:''}</small></div>
+    <button class="icon" data-act="del" data-id="${w.id}" aria-label="Delete">🗑️</button>
+  </article>`;
+}
+function videoCard(i){
+  const t=i.title||i.name;
+  const media=i.kind==='file'
+    ? `<div class="thumb wide" data-thumb="${i.fileKey||''}" data-mime="${esc(i.mime)}"></div>`
+    : `<a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">Open on ${platOf(i)} ↗</a>`;
+  return `<article class="card">
+    <div class="fhead"><span class="badge">${platOf(i)}</span><div><b>${esc(t)}</b>${i.note?`<small class="mut">${esc(i.note)}</small>`:''}</div></div>
+    ${media}
+    <div class="row2">
+      <select data-chg="sec" data-id="${i.id}">${secOpts(i.sec)}</select>
+      <select data-chg="sub" data-id="${i.id}">${subOpts(i.sec,i.sub)}</select>
+    </div>
+    <div class="row"><small class="mut">${fmt(i.ts)}${i.placed===false?' · in Inbox':''}</small>
+      <button class="icon" data-act="del" data-id="${i.id}" aria-label="Delete">🗑️</button></div>
+  </article>`;
+}
+function pendingCard(i){
+  return `<article class="card">
+    <div class="fhead"><div class="thumb" data-thumb="${i.fileKey||''}" data-mime="${esc(i.mime)}"></div>
+      <div><b>${esc(i.name)}</b><small class="mut">${fsize(i.size)} · ${esc(i.mime)}</small></div></div>
+    <div class="row2">
+      <select data-chg="sec" data-id="${i.id}" aria-label="Room">${secOpts(i.sec)}</select>
+      <select data-chg="sub" data-id="${i.id}" aria-label="Subsection">${subOpts(i.sec,i.sub)}</select>
+    </div>
+    <div class="row"><small class="hint">${i.confident?'✨ Suggested by Mindnest':'🤔 Best guess. Please check.'}</small>
+      <span class="acts"><button class="btn" data-act="place" data-id="${i.id}">Place</button>
+      <button class="icon" data-act="del" data-id="${i.id}" aria-label="Delete">🗑️</button></span></div>
+  </article>`;
+}
+function taskCard(t){
+  return `<article class="card">
+    <div class="row" style="justify-content:flex-start;align-items:flex-start">
+      <button class="check" data-act="task-done" data-id="${t.id}" aria-label="Done">${t.done?'✅':'⬜'}</button>
+      <div style="flex:1;min-width:0"><b class="${t.done?'done':''}" style="word-break:break-word">${esc(t.text)}</b>
+        <small class="mut">⏱ ${fmtMin(t.est||30)}${t.carried&&!t.done?' · carried over':''}</small></div>
+      <button class="icon" data-act="task-del" data-id="${t.id}" aria-label="Delete">🗑️</button>
+    </div>
+    ${(t.steps&&t.steps.length)?t.steps.map((s,i)=>`<div class="row" style="justify-content:flex-start"><button class="check" data-act="step-toggle" data-id="${t.id}" data-i="${i}" aria-label="Step">${s.done?'✅':'⬜'}</button><span class="${s.done?'done':''}">${esc(s.t)}</span></div>`).join(''):''}
+    <div class="row"><small class="mut">Move to</small><select data-chg="taskday" data-id="${t.id}" style="max-width:200px">${MOVE.map(([k,l])=>`<option value="${k}" ${t.day===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  </article>`;
+}
+
+/* ---------- Home: one thing at a time ---------- */
+const HOME_BUBBLES=[
+  {icon:'🫧',label:'Brain dump',act:'nav',to:'dump'},
+  {icon:'🕌',label:'Prayers',act:'prayer-open'},
+  {icon:'✅',label:'Today',act:'nav',to:'plan'},
+  {icon:'🧊',label:'Paralyzed?',act:'freeze-open'},
+  {icon:'🅿️',label:'Park it',act:'park-open'},
+  {icon:'🧭',label:'My role',act:'roles-open'},
+  {icon:'🗂️',label:'Rooms',act:'nav',to:'rooms'},
+  {icon:'🫶',label:'Me',act:'nav',to:'me'}
+];
+function vHome(){
+  const h=new Date().getHours();
+  const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const n=S.tasks.filter(t=>t.day==='today'&&!t.done).length;
+  const pd=prayerCount();
+  const R=112;
+  const bubs=HOME_BUBBLES.map((b,i)=>{
+    const ang=(-90+i*360/HOME_BUBBLES.length)*Math.PI/180;
+    const dx=Math.round(Math.cos(ang)*R), dy=Math.round(Math.sin(ang)*R);
+    const badge=b.label==='Today'?String(n):b.label==='Prayers'?pd+'/5':'';
+    const attrs=b.act==='nav'?`data-act="nav" data-to="${b.to}"`:`data-act="${b.act}"`;
+    return `<button class="mbub" ${attrs} style="--dx:${dx}px;--dy:${dy}px" aria-label="${b.label}"><span>${b.icon}</span><small>${b.label}${badge?' · '+badge:''}</small></button>`;
+  }).join('');
+  return `<p class="mut small" style="margin-top:8px">${greet}. Tap one bubble. Nothing else.</p>
+  <div class="stage hstage">
+    <div class="core">You</div>
+    ${bubs}
+  </div>
+  <p class="mut small" style="text-align:center">${n?n+' small thing'+(n>1?'s':'')+' for today. One at a time.':'Nothing planned. That is okay.'}</p>
+  ${talkCard()}`;
+}
+
+/* ---------- Brain dump: bubbles around one big bubble ---------- */
+function replyFor(t){
+  const s=t.toLowerCase();
+  if(/\b(project|upload|later|after i|finish|not yet|not now|when i'm done)\b/.test(s)) return 'This sounds like a thought for later. Park it, and it will wait for its own time. Your energy stays on what is in front of you.';
+  if(/\b(stupid|dumb|worthless|failure|loser|hate myself|always fail|never good)\b/.test(s)) return 'That is a harsh thought, and it is not a fact. It is a loud feeling talking. Let it float away.';
+  if(/\b(people|they|everyone|friends|judge|judging|crowd|what they think)\b/.test(s)) return 'It is okay to feel nervous around people. What they think is usually not as loud as it feels. You do not have to solve it right now.';
+  if(/\b(exam|test|interview|money|rent|bill|deadline|doctor|job|uni|meeting|presentation|work|report|health)\b/.test(s)) return 'It is okay to be nervous about real things like this. Let us turn it into one small step you can take first.';
+  if(/\b(nervous|anxious|scared|worried|afraid)\b/.test(s)) return 'It is okay to feel nervous. Name what it is about, and we can look at it one piece at a time.';
+  return 'Thanks for letting it out. It is out of your head now.';
+}
+function vDump(){
+  const bubs=DUMP.items.map(b=>`<div class="bub show ${b.state==='gone'?'gone':''}" data-id="${b.id}" style="--dx:${b.dx}px;--dy:${b.dy}px">${esc(b.text)}</div>`).join('');
+  let ctl;
+  if(DUMP.rv>=0&&DUMP.rv<DUMP.items.length){
+    const b=DUMP.items[DUMP.rv];
+    ctl=`<section class="card soft">
+      <small class="mut">${DUMP.rv+1} of ${DUMP.items.length}</small>
+      <p style="font-size:17px">“${esc(b.text)}”</p>
+      <p>${esc(replyFor(b.text))}</p>
+      <div class="row2"><button class="btn ghost" data-act="rv" data-keep="0">Let it go 🕊️</button><button class="btn ghost" data-act="rv" data-keep="park">🅿️ Park for later</button></div>
+      <button class="btn" style="margin-top:8px" data-act="rv" data-keep="1">Keep it</button>
+    </section>`;
+  }else if(DUMP.done){
+    ctl=`<section class="card soft"><b>You got it out of your head. 🕊️</b>
+      <p class="mut">Want to start one small thing now?</p>
+      <div class="row2"><button class="btn ghost" data-act="dump-new">New dump</button><button class="btn" data-act="nav" data-to="plan">Start one small thing</button></div></section>`;
+  }else{
+    ctl=`<section class="card">
+      ${DUMP.items.length?'':'<p class="mut small">Drop one thought at a time. Messy is fine. Nothing here is judged.</p>'}
+      <div class="row"><input id="dIn" placeholder="Drop a thought…" autocomplete="off"><button class="btn" data-act="drop">Drop</button></div>
+      <div id="askBox"></div>
+    </section>`;
+  }
+  return `
+  <div class="row" style="margin-top:6px"><button class="ghost-ic" data-act="nav" data-to="home" aria-label="Back">←</button><small class="mut">Drop it. Organize later.</small></div>
+  <div class="stage" id="stage">
+    <svg id="lines" class="lines"></svg>
+    <div class="core">Your<br>mind</div>
+    <div id="bubs">${bubs}</div>
+  </div>
+  ${ctl}
+  ${helperHtml()}`;
+}
+
+/* ---------- Brain helper: the agent that runs on brain-agent-prompt.txt (held by your helper server) ---------- */
+const HELP={log:[],busy:false};
+function helperUrl(){ try{ return localStorage.getItem('mindnest.helper')||''; }catch(e){ return ''; } }
+function helperHtml(){
+  const url=helperUrl();
+  const msgs=HELP.log.slice(-8).map(m=>`<p style="margin:8px 0" class="${m.r==='user'?'mut':''}"><b>${m.r==='user'?'You':'Helper'}:</b> ${esc(m.t)}</p>`).join('');
+  if(!url) return `<section class="card soft" style="margin-top:12px">
+    <small class="mut">Brain helper</small>
+    <p class="mut small">Paste the address of your helper server once. It stays on this device.</p>
+    <div class="row"><input id="hUrl" placeholder="https://your-helper.example.workers.dev" autocomplete="off"><button class="btn" data-act="help-url-save">Save</button></div>
+  </section>`;
+  return `<section class="card soft" style="margin-top:12px">
+    <small class="mut">Brain helper</small>
+    ${msgs||'<p class="mut small">Say what is going on, or reply to a thought above. The helper answers here.</p>'}
+    <div class="row"><input id="hIn" placeholder="Tell the helper what is going on…" autocomplete="off"><button class="btn" data-act="help-send" ${HELP.busy?'disabled':''}>${HELP.busy?'…':'Send'}</button></div>
+  </section>`;
+}
+function helperSaveUrl(){
+  const v=(($('#hUrl')||{}).value||'').trim();
+  if(!/^https:\/\//.test(v)){ toast('Paste the full https address of your helper.'); return; }
+  try{ localStorage.setItem('mindnest.helper',v); }catch(e){}
+  render();
+}
+async function helperSend(){
+  const inp=$('#hIn'); if(!inp) return;
+  const t=inp.value.trim(); if(!t||HELP.busy) return;
+  const url=helperUrl();
+  HELP.log.push({r:'user',t}); inp.value=''; HELP.busy=true; render();
+  if(!url){ HELP.log.push({r:'bot',t:'The helper is not connected yet.'}); HELP.busy=false; render(); return; }
+  const dumped=DUMP.items.map(b=>b.text).join(' | ');
+  const messages=HELP.log.map((m,i,a)=>({role:m.r==='user'?'user':'assistant',
+    content:(i===a.length-1&&dumped)?`Thoughts in my brain dump so far: ${dumped}\n\n${m.t}`:m.t}));
+  try{
+    const res=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages})});
+    const data=await res.json();
+    if(!res.ok||!data.reply) throw new Error(data.error||res.status);
+    HELP.log.push({r:'bot',t:data.reply});
+  }catch(err){
+    HELP.log.push({r:'bot',t:'The helper could not answer just now. Nothing you wrote is lost.'});
+  }
+  HELP.busy=false; render();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  if(e.target.id==='hIn') helperSend();
+  if(e.target.id==='hUrl') helperSaveUrl();
+});
+function drawLines(){
+  const st=$('#stage'), sv=$('#lines'); if(!st||!sv) return;
+  const w=st.clientWidth, h=st.clientHeight, cx=w/2, cy=h/2;
+  sv.setAttribute('width',w); sv.setAttribute('height',h);
+  sv.innerHTML=DUMP.items.map(b=>`<line x1="${cx}" y1="${cy}" x2="${cx+b.dx}" y2="${cy+b.dy}"></line>`).join('');
+}
+function dropThought(){
+  const inp=$('#dIn'); if(!inp) return;
+  const t=inp.value.trim(); if(!t) return;
+  const st=$('#stage'); const w=st?st.clientWidth:320, h=st?st.clientHeight:340;
+  const i=DUMP.items.length;
+  const R=Math.min(w,h)*0.36+(i%2)*24;
+  const a=i*2.39996;
+  const b={id:uid(),text:t,dx:Math.round(Math.cos(a)*R),dy:Math.round(Math.sin(a)*R*0.85),state:'open'};
+  DUMP.items.push(b); inp.value='';
+  const el=document.createElement('div');
+  el.className='bub'; el.dataset.id=b.id;
+  el.style.setProperty('--dx',b.dx+'px'); el.style.setProperty('--dy',b.dy+'px');
+  el.textContent=t;
+  const bubs=$('#bubs'); if(bubs) bubs.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+  drawLines();
+  const ab=$('#askBox'); if(ab) ab.innerHTML='';
+  clearTimeout(DUMP_T);
+  DUMP_T=setTimeout(askMore,3000);
+  inp.focus();
+}
+function askMore(){
+  const ab=$('#askBox');
+  if(!ab||DUMP.rv>=0||DUMP.done) return;
+  ab.innerHTML=`<p class="mut" style="margin-top:10px">Anything else?</p>
+    <div class="row2" style="margin-top:8px"><button class="btn ghost" data-act="dump-more">Yes, more</button><button class="btn" data-act="dump-review">No, that's all</button></div>`;
+}
+function advanceRv(mode){
+  const bub=DUMP.items[DUMP.rv]; if(!bub) return;
+  if(mode!=='park') saveBubble(bub, mode==='keep');
+  bub.state='gone';
+  const el=document.querySelector('.bub[data-id="'+bub.id+'"]');
+  if(el) el.classList.add('gone');
+  DUMP.rv++;
+  if(DUMP.rv>=DUMP.items.length){ DUMP.rv=-1; DUMP.done=true; }
+  setTimeout(render,650);
+}
+function saveBubble(b,keep){
+  const g=suggest(b.text);
+  S.thoughts.unshift({id:uid(),kind:'thought',text:b.text,sec:g.sec,sub:g.sub,done:!keep,pinned:false,dump:'bubble',ts:new Date().toISOString()});
+  save();
+}
+
+/* ---------- Dump sheets (Me room) ---------- */
+function dumpInfo(k){
+  if(k==='daily') return {l:'✍️ Today\'s question',p:PROMPTS[new Date().getDate()%PROMPTS.length],sub:'Self'};
+  if(k==='bubble') return {l:'🫧 Brain dump',p:'',sub:'Notes'};
+  return DUMPS[k]||{l:'Dump',p:'',sub:'Notes'};
+}
+function dumpSheet(k){
+  const d=dumpInfo(k);
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">${d.l}</h2>
+    <p class="mut small">${esc(d.p)}</p>
+    <textarea id="dumpLines" rows="7" placeholder="One per line. Nothing here is judged."></textarea>
+    <p class="small mut">If any of this is about hurting yourself, please reach out now to someone you trust or your local emergency number.</p>
+    <div class="row2"><button class="btn" data-act="dump-save" data-k="${k}">Save</button><button class="btn ghost" data-act="dump-letgo" data-k="${k}">Save &amp; let go</button></div>`);
+  setTimeout(()=>{ $('#dumpLines')?.focus(); },60);
+}
+function saveDump(k,letGo){
+  const info=dumpInfo(k);
+  const lines=($('#dumpLines').value||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!lines.length) return toast('Write at least one line');
+  lines.forEach(t=>S.thoughts.unshift({id:uid(),kind:'thought',text:t,sec:'psych',sub:info.sub,done:letGo,pinned:false,dump:k,ts:new Date().toISOString()}));
+  save(); closeSheet();
+  toast(letGo?'Dumped and let go 🕊️':'Dumped to Psychology ✍️'); render();
+}
+
+/* ---------- Plan ---------- */
+function vPlan(){
+  const pl=V.pl||'today';
+  const head=`<h1>🗓️ Plan</h1>
+    <div class="chips">${PL_TABS.map(([k,l])=>`<button class="chip ${pl===k?'on':''}" data-act="pl" data-pl="${k}">${l}</button>`).join('')}</div>`;
+  if(pl==='goals') return head+vGoals();
+  if(pl==='habits') return head+vHabits();
+  if(pl==='routines') return head+vRoutines();
+  const list=pl==='later'?S.tasks.filter(t=>t.day==='week'||t.day==='someday'):S.tasks.filter(t=>t.day===pl);
+  const open=list.filter(t=>!t.done), doneList=list.filter(t=>t.done);
+  const planned=S.tasks.filter(t=>t.day==='today'&&!t.done).reduce((a,t)=>a+(t.est||30),0);
+  const load=pl==='today'?`<p class="small ${planned>BUDGET?'hint':'mut'}">${planned>BUDGET?'⚠️ Over '+fmtMin(BUDGET)+' planned. Move something to Tomorrow.':'Planned '+fmtMin(planned)+' of '+fmtMin(BUDGET)}</p>`:'';
+  const note=pl==='tomorrow'?`<p class="mut small">🌙 Tonight, pick up to three things for tomorrow. Keep it short.</p>`:'';
+  return head+`<div class="row2"><button class="btn ghost" data-act="stuck">🧊 I'm stuck</button><button class="btn ghost" data-act="start-small">🚀 Start small</button></div>`+load+note+`
+    <section class="card"><input id="tIn" placeholder="Add a task${pl==='later'?' for later':''}…">
+      <div class="row2"><select id="tEst">${EST.map(m=>`<option value="${m}" ${m===30?'selected':''}>⏱ ${fmtMin(m)}</option>`).join('')}</select><button class="btn" data-act="plan-add">Add</button></div></section>
+    ${open.slice(0,3).map(taskCard).join('')}${open.length>3?`<p class="mut small" style="text-align:center">+${open.length-3} more. Three at a time keeps it calm.</p>`:''}
+    ${doneList.length?`<details class="small mut"><summary>${doneList.length} done</summary>${doneList.map(taskCard).join('')}</details>`:''}
+    ${list.length?'':'<div class="empty">Nothing here yet.</div>'}`;
+}
+function vGoals(){
+  return `<section class="card"><input id="gName" placeholder="Long-term goal, e.g. Learn Spanish to B2">
+    <div class="row2"><input id="gDate" type="date" aria-label="Target date"><button class="btn" data-act="goal-add">Add goal</button></div></section>`+
+  (S.goals.map(g=>{
+    const dn=g.steps.filter(s=>s.done).length, pct=g.steps.length?Math.round(dn/g.steps.length*100):0;
+    return `<article class="card">
+      <div class="row"><b style="word-break:break-word">🏁 ${esc(g.name)}</b><button class="icon" data-act="goal-del" data-id="${g.id}" aria-label="Delete">🗑️</button></div>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+      <small class="mut">${pct}% · ${dn}/${g.steps.length} milestones${g.date?' · target '+esc(g.date):''}</small>
+      ${g.steps.map((s,i)=>`<div class="row" style="justify-content:flex-start"><button class="check" data-act="goal-step" data-id="${g.id}" data-i="${i}" aria-label="Milestone">${s.done?'✅':'⬜'}</button><span class="${s.done?'done':''}">${esc(s.t)}</span></div>`).join('')}
+      <div class="row2" style="grid-template-columns:1fr auto"><input id="ms-${g.id}" placeholder="Next small milestone"><button class="btn ghost" data-act="goal-step-add" data-id="${g.id}">Add</button></div>
+    </article>`;
+  }).join('')||'<div class="empty">Set one long-term goal, then break it into small milestones.</div>');
+}
+function vHabits(){
+  const k=dk(0);
+  return `<section class="card"><input id="hName" placeholder="Small daily habit, e.g. Drink a glass of water">
+    <div class="row"><span></span><button class="btn" data-act="habit-add">Add habit</button></div></section>`+
+  (S.habits.map(h=>{
+    const on=!!(h.done&&h.done[k]);
+    return `<article class="card wish">
+      <button class="check" data-act="habit-toggle" data-id="${h.id}" aria-label="Done today">${on?'✅':'⬜'}</button>
+      <div class="grow"><b class="${on?'done':''}">${esc(h.name)}</b><small class="mut">🔥 ${streakOf(h)} day streak</small></div>
+      <button class="icon" data-act="habit-del" data-id="${h.id}" aria-label="Delete">🗑️</button>
+    </article>`;
+  }).join('')||'<div class="empty">Small daily habits work best. Start with one.</div>');
+}
+
+/* ---------- Rooms ---------- */
+function vRooms(){
+  return `<h1>🗂️ Rooms</h1>
+    <p class="mut small">Four rooms. Tap one, then one thing.</p>
+    <button class="listrow" data-act="nav" data-to="me"><span class="ic">🫶</span><b>Me</b><small>Feelings, health, ADHD tools</small></button>
+    ${ROOMS.map(r=>`<button class="listrow" data-act="room" data-room="${r.id}"><span class="ic">${r.icon}</span><b>${esc(r.name)}<br><small>${esc(r.desc)}</small></b><small>${r.secs.reduce((a,s)=>a+countSec(s),0)}</small></button>`).join('')}
+    <button class="listrow" data-act="nav" data-to="wish"><span class="ic">🛍️</span><b>Wishlist</b><small>${S.items.filter(i=>i.kind==='wish'&&!i.bought).length}</small></button>`;
+}
+function vRoom(){
+  const r=ROOMS.find(x=>x.id===V.room);
+  if(!r){ V.view='rooms'; return vRooms(); }
+  return `<div class="row" style="margin-top:6px"><button class="ghost-ic" data-act="nav" data-to="rooms" aria-label="Back">←</button></div>
+    <h1>${r.icon} ${esc(r.name)}</h1><p class="mut small">${esc(r.desc)}</p>
+    ${r.secs.map(s=>{const sec=secOf(s);return `<button class="listrow" data-act="open-sec" data-sec="${s}"><span class="ic">${sec.icon}</span><b>${esc(sec.name)}</b><small>${countSec(s)}</small></button>`;}).join('')}`;
+}
+function vMe(){
+  const k=dk(0);
+  const b=(S.body&&S.body[k])||{};
+  const today=new Date().toDateString();
+  const todayE=(S.checkins||[]).filter(c=>new Date(c.ts).toDateString()===today);
+  const energy=todayE.length?todayE[todayE.length-1].v:null;
+  const dots=(S.checkins||[]).slice(-7).map(c=>`<span class="dot" style="opacity:${(.25+c.v*.15).toFixed(2)}"></span>`).join('');
+  const bodyItems=[['water','💧 Water'],['food','🍽️ Ate something'],['move','🚶 Moved / stood up'],['rest','👀 Rested my eyes']];
+  return `<h1>🫶 Me</h1>
+    <p class="mut small">Get it out, check in, and go easy on yourself.</p>
+    ${talkCard()}
+    <h2>Get it out</h2>
+    <div class="grid">
+      ${Object.keys(DUMPS).map(k=>`<button class="tile" data-act="dump-open" data-k="${k}"><span class="ic">${DUMPS[k].l.split(' ')[0]}</span><b>${esc(DUMPS[k].l.split(' ').slice(1).join(' '))}</b></button>`).join('')}
+      <button class="tile" data-act="dump-open" data-k="daily"><span class="ic">✍️</span><b>Today's question</b></button>
+    </div>
+    <h2>Check in</h2>
+    <section class="card">
+      <div class="row2">${bodyItems.map(([k2,l])=>`<button class="chip ${b[k2]?'on':''}" data-act="body" data-k="${k2}">${l}</button>`).join('')}</div>
+      <div class="row"><b>⚡ Energy</b><small class="mut">${energy?'Logged '+energy+' of 5':'Not logged today'}</small></div>
+      <div class="row">${[1,2,3,4,5].map(n=>`<button class="chip ${energy===n?'on':''}" data-act="checkin" data-v="${n}">${n}</button>`).join('')}</div>
+      ${dots?`<div class="row"><small class="mut">Last 7 check-ins</small><span>${dots}</span></div>`:''}
+    </section>
+    <h2>ADHD helpers</h2>
+    <div class="grid">
+      <button class="tile" data-act="time-open"><span class="ic">⌛</span><b>Time check</b><small>Guess, then see</small></button>
+      <button class="tile" data-act="focus-open"><span class="ic">🎯</span><b>Focus block</b><small>25 min, then rest</small></button>
+      <button class="tile" data-act="roles-open"><span class="ic">👤</span><b>Roles & duties</b><small>What matters now</small></button>
+      <button class="tile" data-act="loop-open"><span class="ic">🔁</span><b>Loop brake</b><small>When I keep circling</small></button>
+      <button class="tile" data-act="park-open"><span class="ic">🅿️</span><b>Park it</b><small>Not now. Later.</small></button>
+      <button class="tile" data-act="worry-open"><span class="ic">🌙</span><b>Worry time</b><small>${esc(S.worryTime)} · 15 min</small></button>
+      <button class="tile" data-act="thought-check"><span class="ic">🔍</span><b>Thought check</b><small>Fact or feeling?</small></button>
+      <button class="tile" data-act="stuck"><span class="ic">🧊</span><b>I'm stuck</b><small>Shrink a task</small></button>
+    </div>
+    <h2>Thinking patterns</h2>
+    <div class="grid">
+      <button class="tile" data-act="aon-open"><span class="ic">⚖️</span><b>All or nothing</b><small>Find the middle</small></button>
+      <button class="tile" data-act="good-open"><span class="ic">✏️</span><b>Good enough</b><small>Does it do its job?</small></button>
+      <button class="tile" data-act="yes-open"><span class="ic">🤝</span><b>Before I say yes</b><small>Pause, then answer</small></button>
+      <button class="tile" data-act="loop-open"><span class="ic">🔁</span><b>Overthinking loop</b><small>Come back to now</small></button>
+    </div>
+    ${S.timechecks.length?`<section class="card"><b>Recent time checks</b>${S.timechecks.slice(0,3).map(t=>`<small class="mut">${esc(t.task)}: guessed ${t.est} min, took ${t.act} min</small>`).join('')}</section>`:''}
+    <h2>Sections</h2>
+    ${ME_SECS.map(s=>{const sec=secOf(s);return `<button class="listrow" data-act="me-sec" data-sec="${s}"><span class="ic">${sec.icon}</span><b>${esc(sec.name)}</b><small>${countSec(s)}</small></button>`;}).join('')}`;
+}
+function vBreathe(){
+  return `<div class="row" style="margin-top:6px"><button class="ghost-ic" data-act="breath-stop" aria-label="Back">←</button></div>
+    <div class="card soft" style="justify-items:center;text-align:center;margin-top:30px">
+      <div class="orb" id="orb"></div>
+      <b id="breathTxt" style="font-size:20px">Breathe in</b>
+      <small class="mut">4 in · 4 hold · 4 out · 4 hold</small>
+    </div>`;
+}
+
+/* ---------- Section view ---------- */
+function vSection(){
+  const s=secOf(V.sec);
+  if(!s){ V.view='rooms'; return vRooms(); }
+  const subs=subsOf(s.id);
+  const all=[...S.thoughts,...S.items].filter(e=>e.sec===s.id&&e.kind!=='wish'&&e.placed!==false);
+  const list=all.filter(e=>V.sub==='All'||e.sub===V.sub).sort((a,b)=>((!!b.pinned)-(!!a.pinned))||(a.ts<b.ts?1:-1));
+  return `
+  <div class="row" style="margin-top:6px"><button class="ghost-ic" data-act="back" aria-label="Back">←</button>
+    <button class="ghost-ic" data-act="add-sub-quick" aria-label="Add subsection">＋ Subsection</button></div>
+  <h1>${s.icon} ${esc(s.name)}</h1>
+  <div class="chips">
+    <button class="chip ${V.sub==='All'?'on':''}" data-act="sub" data-sub="All">All<i>${all.length}</i></button>
+    ${subs.map(x=>`<button class="chip ${V.sub===x?'on':''}" data-act="sub" data-sub="${esc(x)}">${esc(x)}<i>${all.filter(e=>e.sub===x).length}</i></button>`).join('')}
+  </div>
+  ${V.sec==='readwhen'?'<label class="drop"><input type="file" id="fileIn" multiple hidden>📎 Add a file to read when…<small>PDF, note, photo or video. Pick the moment on the chips above.</small></label>':''}
+  <section class="card">
+    <textarea id="secAdd" rows="2" placeholder="Add to ${esc(s.name)}${V.sub!=='All'?' · '+esc(V.sub):''}…"></textarea>
+    <div class="row"><span class="hint">${V.sub==='All'?'Saved to the first subsection':''}</span><button class="btn" data-act="sec-add">Add</button></div>
+  </section>
+  ${list.map(card).join('')||'<div class="empty">Nothing here yet. Add a thought above or drop files in Inbox.</div>'}`;
+}
+
+/* ---------- Inbox, Videos, Wishlist, Search, More ---------- */
+function vInbox(){
+  const p=S.items.filter(i=>i.kind==='file'&&i.placed===false);
+  return `
+  <h1>📥 Inbox</h1>
+  <p class="mut">Drop anything here. Mindnest suggests the room and subsection. You confirm.</p>
+  <label class="drop"><input type="file" id="fileIn" multiple hidden>📥 Tap to add files
+    <small>Videos, PDFs, images, documents, any file</small></label>
+  ${p.length?`<div class="row"><span class="mut">${p.length} waiting</span><button class="btn ghost" data-act="place-all">Place all</button></div>`:''}
+  ${p.map(pendingCard).join('')||'<div class="empty">Inbox is empty. ✨</div>'}`;
+}
+function vVideos(){
+  const v=S.items.filter(i=>i.kind==='video'||(i.kind==='file'&&/^video/.test(i.mime||'')));
+  const secs=[...new Set(v.map(i=>i.sec))];
+  const list=(V.vf==='all'?v:v.filter(i=>i.sec===V.vf)).sort((a,b)=>a.ts<b.ts?1:-1);
+  return `
+  <h1>🎥 Videos</h1>
+  <section class="card">
+    <b>Add from TikTok</b>
+    <p class="small mut">In TikTok, tap Share, then Copy link, and paste it here.</p>
+    <input id="vUrl" placeholder="Paste the link" inputmode="url" autocomplete="off">
+    <input id="vTitle" placeholder="Title or what it's about (optional)">
+    <textarea id="vNote" rows="2" placeholder="Why did you save it? (optional)"></textarea>
+    <div class="row"><span></span><button class="btn" data-act="video-add">Save video</button></div>
+  </section>
+  <div class="chips">
+    <button class="chip ${V.vf==='all'?'on':''}" data-act="vf" data-vf="all">All<i>${v.length}</i></button>
+    ${secs.map(id=>{const s=secOf(id);return `<button class="chip ${V.vf===id?'on':''}" data-act="vf" data-vf="${id}">${s.icon} ${esc(s.name)}<i>${v.filter(i=>i.sec===id).length}</i></button>`;}).join('')}
+  </div>
+  ${list.map(videoCard).join('')||'<div class="empty">No videos yet. Paste a TikTok link above or add video files in Inbox.</div>'}`;
+}
+function vWish(){
+  const w=S.items.filter(i=>i.kind==='wish');
+  const total=w.filter(i=>!i.bought).reduce((a,i)=>a+(+i.price||0),0);
+  const group=p=>{
+    const g=w.filter(i=>i.pri===p).sort((a,b)=>(a.bought-b.bought)||(a.ts<b.ts?1:-1));
+    return g.length?`<h2>${p} priority</h2>${g.map(wishCard).join('')}`:'';
+  };
+  return `
+  <h1>🛍️ Wishlist</h1>
+  <section class="card">
+    <input id="wName" placeholder="What do you want?">
+    <div class="row2"><input id="wPrice" type="number" inputmode="decimal" placeholder="Price"><select id="wPri"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+    <input id="wLink" placeholder="Link (optional)" inputmode="url">
+    <div class="row"><span class="mut small">Still to buy: ${total.toLocaleString()} ${esc(S.cur)}</span><button class="btn" data-act="wish-add">Add</button></div>
+  </section>
+  ${group('High')}${group('Medium')}${group('Low')}
+  ${w.length?'':'<div class="empty">Your wishlist is empty.</div>'}`;
+}
+function vSearch(){
+  return `<h1>🔎 Search</h1>
+    <input id="q" type="search" placeholder="Search thoughts, files, videos, wishes…" autocomplete="off">
+    <div id="results" style="display:grid;gap:4px"></div>`;
+}
+function renderSearch(){
+  const q=($('#q')?.value||'').trim().toLowerCase();
+  const out=$('#results'); if(!out) return;
+  if(!q){ out.innerHTML='<p class="mut" style="padding:14px 4px">Type to search everything you saved.</p>'; return; }
+  const hit=x=>(x||'').toLowerCase().includes(q);
+  const th=S.thoughts.filter(t=>hit(t.text));
+  const it=S.items.filter(i=>hit(i.name)||hit(i.title)||hit(i.note)||hit(i.url));
+  const html=[...th.map(card),...it.map(i=>i.kind==='wish'?wishCard(i):(i.kind==='video'||/^video/.test(i.mime||''))?videoCard(i):card(i))].join('');
+  out.innerHTML=html||'<div class="empty">Nothing matches that.</div>';
+  loadThumbs();
+}
+function vMore(){
+  return `<h1>⋯ More</h1>
+    <button class="listrow" data-act="nav" data-to="videos"><span class="ic">🎥</span><b>Videos</b><small>${S.items.filter(i=>i.kind==='video'||(i.kind==='file'&&/^video/.test(i.mime||''))).length}</small></button>
+    <button class="listrow" data-act="nav" data-to="wish"><span class="ic">🛍️</span><b>Wishlist</b></button>
+    <button class="listrow" data-act="nav" data-to="search"><span class="ic">🔎</span><b>Search</b></button>
+    <button class="listrow" data-act="settings"><span class="ic">⚙️</span><b>Settings & backup</b></button>`;
+}
+
+/* ---------- Sheets, toast, undo ---------- */
+function toast(msg,withUndo){
+  const el=$('#toast');
+  el.innerHTML=`<span>${esc(msg)}</span>${withUndo?'<button data-act="undo">Undo</button>':''}`;
+  el.hidden=false; clearTimeout(tT);
+  tT=setTimeout(()=>{el.hidden=true; undoItem=null;},4500);
+}
+function sheet(html){
+  const el=$('#sheet');
+  el.innerHTML=`<div class="scrim" data-act="close-sheet"></div><div class="panel" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  el.hidden=false;
+}
+function closeSheet(){ stopTimers(); DUMP.parking=false; const el=$('#sheet'); el.hidden=true; el.innerHTML=''; }
+function del(id){
+  const ti=S.thoughts.findIndex(x=>x.id===id);
+  if(ti>=0){ undoItem={list:'thoughts',e:S.thoughts.splice(ti,1)[0],i:ti}; save(); toast('Deleted',true); render(); return; }
+  const ii=S.items.findIndex(x=>x.id===id);
+  if(ii>=0){
+    const e=S.items[ii];
+    S.items.splice(ii,1); save();
+    if(e.kind==='file'){ delFile(e.fileKey); undoItem=null; toast('File deleted'); }
+    else { undoItem={list:'items',e,i:ii}; toast('Deleted',true); }
+    render();
+  }
+}
+function undo(){
+  if(!undoItem) return;
+  const arr=S[undoItem.list];
+  arr.splice(Math.min(undoItem.i,arr.length),0,undoItem.e);
+  undoItem=null; save(); $('#toast').hidden=true; render();
+}
+async function loadThumbs(){
+  for(const el of document.querySelectorAll('[data-thumb]')){
+    const key=el.dataset.thumb; if(!key||el.dataset.loaded) continue;
+    el.dataset.loaded='1';
+    const mime=el.dataset.mime||'';
+    const blob=await getFile(key);
+    if(!blob){ el.textContent='📄'; continue; }
+    const url=URL.createObjectURL(blob);
+    if(/^image/.test(mime)) el.innerHTML=`<img alt="" src="${url}">`;
+    else if(/^video/.test(mime)) el.innerHTML=`<video controls playsinline preload="metadata" src="${url}"></video>`;
+    else el.textContent=/pdf/.test(mime)?'📕':'📄';
+  }
+}
+
+/* ---------- Actions: thoughts, plan, tools ---------- */
+function addThought(text,sec,sub){
+  const t=text.trim(); if(!t) return null;
+  let s,sb;
+  if(!sec||sec==='auto'){ const g=suggest(t); s=g.sec; sb=g.sub; }
+  else { s=sec; sb=(sub&&sub!=='All')?sub:(subsOf(s)[0]||''); }
+  S.thoughts.unshift({id:uid(),kind:'thought',text:t,sec:s,sub:sb,done:false,pinned:false,ts:new Date().toISOString()});
+  save(); return s;
+}
+function stuckSheet(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🧊 I'm stuck</h2>
+    <p class="mut small">Name the thing you keep putting off. Mindnest shrinks it into three small steps.</p>
+    <input id="stuckIn" placeholder="e.g. Write the report intro">
+    <div class="row"><span></span><button class="btn" data-act="stuck-go">Shrink it</button></div>`);
+  setTimeout(()=>{ $('#stuckIn')?.focus(); },60);
+}
+function startSmall(){
+  const t=S.tasks.filter(x=>x.day==='today'&&!x.done).sort((a,b)=>(a.est||30)-(b.est||30))[0];
+  if(!t) return toast('Nothing in Today yet. Add one small thing.');
+  let left=120;
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🚀 Start small</h2>
+    <p><b style="word-break:break-word">${esc(t.text)}</b></p>
+    <p class="mut">Just open it. You only have to work for 2 minutes.</p>
+    <div id="ssTxt" style="font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums">2:00</div>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Done for now</button><button class="btn" data-act="task-done" data-id="${t.id}">✅ Finished it</button></div>`);
+  const iv=setInterval(()=>{
+    left--;
+    const el=$('#ssTxt');
+    if(!el){ clearInterval(iv); return; }
+    if(left<=0){ clearInterval(iv); el.textContent='Keep going? ✨'; toast('2 minutes done. Keep going if you can.'); return; }
+    el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  },1000);
+  TIMERS.push(iv);
+}
+function startBreath(){
+  stopTimers();
+  const ph=['Breathe in','Hold','Breathe out','Hold']; let i=0;
+  const step=()=>{
+    const o=$('#orb'), tx=$('#breathTxt');
+    if(!o||!tx) return;
+    tx.textContent=ph[i%4];
+    o.className='orb '+(i%4===0?'in':i%4===2?'out':'');
+    i++;
+  };
+  step(); TIMERS.push(setInterval(step,4000));
+}
+function ftFmt(){ return String(Math.floor(FT.left/60)).padStart(2,'0')+':'+String(FT.left%60).padStart(2,'0'); }
+function ftStop(){ clearInterval(FT.t); FT.run=false; }
+function focusSheet(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🎯 Focus block</h2>
+    <p class="mut small">25 minutes on one thing, then rest. You can close this and it keeps running.</p>
+    <div id="ftTxt" style="font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums">${ftFmt()}</div>
+    <div class="row2"><button class="btn ghost" data-act="ft-reset">Reset</button><button class="btn" data-act="ft-toggle">${FT.run?'Pause':'Start'}</button></div>`);
+}
+function ftToggle(){
+  if(FT.run){ ftStop(); return; }
+  if(FT.left<=0) FT.left=1500;
+  FT.run=true;
+  FT.t=setInterval(()=>{
+    FT.left--;
+    if(FT.left<=0){ ftStop(); FT.left=0; toast('Focus block done. Take a short break 🎉'); return; }
+    const el=$('#ftTxt'); if(el) el.textContent=ftFmt();
+  },1000);
+}
+function thoughtCheckSheet(pre=''){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🔍 Thought check</h2>
+    <p class="mut small">Write the thought. Then answer three questions about it.</p>
+    <textarea id="tcThought" rows="3" placeholder="The thought that is bugging me…">${esc(pre)}</textarea>
+    <ol class="small" style="padding-left:20px;margin:0;display:grid;gap:6px">
+      <li>Is this a fact I can check, or a feeling about it?</li>
+      <li>What would I say to a friend who had this thought?</li>
+      <li>What is one thing I can do in the next 10 minutes?</li>
+    </ol>
+    <div class="row"><span></span><button class="btn" data-act="close-sheet">Done</button></div>`);
+}
+function timeSheet(){
+  if(TC){ return tcRunning(); }
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">⌛ Time check</h2>
+    <p class="mut small">Guess how long something takes, then see the real time. This helps you plan. Nothing is wrong.</p>
+    <input id="tcTask" placeholder="What is the task?">
+    <input id="tcEst" type="number" inputmode="numeric" placeholder="My guess, in minutes">
+    <div class="row"><span></span><button class="btn" data-act="tc-start">Start</button></div>`);
+}
+function tcRunning(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">⌛ ${esc(TC.task)}</h2>
+    <p class="mut small">You guessed ${TC.est} min.</p>
+    <div id="tcTxt" style="font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums">0:00</div>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Hide</button><button class="btn" data-act="tc-stop">Finished</button></div>`);
+  const tick=()=>{
+    const x=$('#tcTxt'); if(!x||!TC) return;
+    const s=Math.floor((Date.now()-TC.start)/1000);
+    x.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  };
+  tick(); TIMERS.push(setInterval(tick,1000));
+}
+
+/* ---------- Park for later + worry time ---------- */
+let PARK_TYPE='worry';
+function parkReady(p){
+  if(p.type==='task'){ const t=S.tasks.find(x=>x.id===p.taskId); return !t||t.done; }
+  if(p.type==='date'){ return dk(0)>=p.date; }
+  const parts=String(S.worryTime||'20:00').split(':').map(Number);
+  const now=new Date();
+  return now.getHours()*60+now.getMinutes()>=parts[0]*60+parts[1];
+}
+function parkWhy(p){
+  if(p.type==='task'){ const t=S.tasks.find(x=>x.id===p.taskId); return 'after: '+esc(t?t.text:'a task'); }
+  if(p.type==='date') return 'on '+esc(p.date);
+  return 'at worry time';
+}
+function parkItemHtml(p){
+  return `<article class="card"><b style="word-break:break-word">${esc(p.text)}</b><small class="mut">🅿️ ${parkWhy(p)}</small>
+    <div class="row2"><button class="btn ghost" data-act="park-think" data-id="${p.id}">🔍 Think it through</button><button class="btn ghost" data-act="park-task" data-id="${p.id}">✅ Make a task</button></div>
+    <button class="btn ghost" data-act="park-let" data-id="${p.id}">🕊️ Let it go</button></article>`;
+}
+function parkSheet(prefill){
+  const open=S.tasks.filter(t=>!t.done);
+  const taskSel=open.length?open.map(t=>`<option value="${t.id}">${esc(t.text)}</option>`).join(''):'<option value="">Add a task in Plan first</option>';
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🅿️ Park it for later</h2>
+    <p class="mut small">Parked thoughts wait. They come back at their time, not in the middle of your work.</p>
+    <textarea id="parkText" rows="3" placeholder="The thought you want to hold…">${esc(prefill||'')}</textarea>
+    <p class="small mut">Bring it back:</p>
+    <div class="chips">
+      <button class="chip ${PARK_TYPE==='worry'?'on':''}" data-act="park-type" data-t="worry">🌙 At worry time</button>
+      <button class="chip ${PARK_TYPE==='task'?'on':''}" data-act="park-type" data-t="task">✅ After a task</button>
+      <button class="chip ${PARK_TYPE==='date'?'on':''}" data-act="park-type" data-t="date">📅 On a date</button>
+    </div>
+    ${PARK_TYPE==='task'?`<select id="parkTask">${taskSel}</select>`:''}
+    ${PARK_TYPE==='date'?'<input id="parkDate" type="date">':''}
+    <div class="row"><span></span><button class="btn" data-act="park-save">Park it</button></div>`);
+}
+function worrySheet(){
+  const ready=S.parked.filter(parkReady);
+  const waiting=S.parked.filter(p=>!parkReady(p));
+  const readyHtml=ready.length?ready.map(parkItemHtml).join(''):'<p class="mut">Nothing is ready yet. Parked thoughts wait for their own time.</p>';
+  const waitHtml=waiting.length?`<details class="small mut"><summary>${waiting.length} still waiting</summary>${waiting.map(p=>`<small style="display:block;padding:4px 0">🅿️ ${esc(p.text)} · ${parkWhy(p)}</small>`).join('')}</details>`:'';
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🌙 Worry time</h2>
+    <p class="mut small">Worries get a set window, so the rest of your day can go to the real work. Window starts at ${esc(S.worryTime)}.</p>
+    <div id="wTxt" style="font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums">15:00</div>
+    ${readyHtml}
+    ${waitHtml}
+    <div class="row"><span></span><button class="btn ghost" data-act="close-sheet">Done for now</button></div>`);
+  let left=900;
+  const iv=setInterval(()=>{
+    left--;
+    const el=$('#wTxt');
+    if(!el){ clearInterval(iv); return; }
+    if(left<=0){ clearInterval(iv); el.textContent='Window closed 🌙'; return; }
+    el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  },1000);
+  TIMERS.push(iv);
+}
+function worryBanner(){
+  const n=S.parked.filter(parkReady).length;
+  return n?`<section class="card soft"><b>🌙 Worry time is open</b><small class="mut">${n} parked ${n>1?'thoughts are':'thought is'} ready. They wait here so they do not crowd your day.</small><div class="row"><span></span><button class="btn ghost" data-act="worry-open">Open worry time</button></div></section>`:'';
+}
+
+/* ---------- Routines: one tiny step at a time ---------- */
+function defaultRoutines(){
+  const st=arr=>arr.map(t=>({t,done:false,skip:false}));
+  return [
+    {id:'morning',name:'Morning',steps:st(['Brush teeth','Wash face','Drink a glass of water','Take 3 slow breaths'])},
+    {id:'night',name:'Night',steps:st(['Brush teeth','Phone on charge, away from bed','Lights down'])}
+  ];
+}
+function vRoutines(){
+  const list=(S.routines||[]).map(r=>{
+    const next=r.steps.find(x=>!x.done&&!x.skip);
+    const nIdx=next?r.steps.indexOf(next):-1;
+    const doneN=r.steps.filter(x=>x.done||x.skip).length;
+    return `<article class="card">
+      <div class="row"><b style="font-size:18px">${esc(r.name)}</b><small class="mut">${doneN} of ${r.steps.length}</small></div>
+      ${next?`<button class="btn" data-act="rt-step" data-r="${r.id}" data-i="${nIdx}" style="font-size:17px;padding:16px">⬜ ${esc(next.t)}</button>
+        <div class="row"><small class="mut">Only this one is showing. Nothing here is late.</small><button class="btn ghost" data-act="rt-skip" data-r="${r.id}" data-i="${nIdx}">Skip today</button></div>`
+        :'<p class="hint">🎉 Routine done for today. Nice.</p>'}
+      <details class="small mut"><summary>All steps</summary>
+        ${r.steps.map((x,i)=>`<div class="row" style="justify-content:flex-start"><button class="check" data-act="rt-step" data-r="${r.id}" data-i="${i}" aria-label="Step">${x.done?'✅':x.skip?'➖':'⬜'}</button><span class="${x.done?'done':''}">${esc(x.t)}</span></div>`).join('')}
+        <div class="row2" style="grid-template-columns:1fr auto;margin-top:8px"><input id="rs-${r.id}" placeholder="Add a tiny step"><button class="btn ghost" data-act="rt-add" data-r="${r.id}">Add</button></div>
+        <div class="row"><span></span><button class="icon" data-act="rt-del" data-r="${r.id}">🗑️ Remove routine</button></div>
+      </details>
+    </article>`;
+  }).join('');
+  return list+`<section class="card"><input id="rtName" placeholder="New routine, e.g. Gym bag">
+    <div class="row"><small class="mut">Routines show one step at a time.</small><button class="btn" data-act="rt-new">Add routine</button></div></section>`;
+}
+
+/* ---------- Now: roles, duties, loop brake ---------- */
+function defaultRoles(){
+  return [
+    {id:'student',name:'Student',duties:[]},
+    {id:'work',name:'Work & projects',duties:[]},
+    {id:'family',name:'Home & people',duties:[]},
+    {id:'self',name:'My body & mind',duties:[]}
+  ];
+}
+function currentRole(){ return (S.roles||[]).find(r=>r.id===S.nowRole)||(S.roles||[])[0]; }
+function nowCard(){
+  const roles=S.roles||[];
+  const cur=currentRole();
+  if(!cur) return '';
+  const duty=cur.duties.find(x=>!x.done);
+  return `<section class="card soft">
+    <b>🧭 Right now, my role is</b>
+    <div class="chips">${roles.map(r=>`<button class="chip ${r.id===cur.id?'on':''}" data-act="now-role" data-r="${r.id}">${esc(r.name)}</button>`).join('')}</div>
+    ${duty?`<p style="font-size:17px;word-break:break-word">${esc(duty.t)}</p>
+      <div class="row2"><button class="btn ghost" data-act="roles-open">✏️ Duties</button><button class="btn" data-act="duty-done" data-r="${cur.id}" data-i="${cur.duties.indexOf(duty)}">✅ Done</button></div>`
+      :`<p class="mut small">${cur.duties.length?'No duty left in this role. Well done.':'Add the few duties that matter in this role.'}</p>
+        <button class="btn ghost" data-act="roles-open">✏️ Add duties</button>`}
+    <small class="mut">Future thoughts wait in Park it. Now is for this role.</small>
+  </section>`;
+}
+function rolesSheet(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">👤 Roles & duties</h2>
+    <p class="mut small">Three to five duties per role is enough. Only the first open one shows on Home.</p>
+    ${S.roles.map(r=>`<article class="card"><b>${esc(r.name)}</b>
+      ${r.duties.map((x,i)=>`<div class="row" style="justify-content:flex-start"><button class="check" data-act="duty-toggle" data-r="${r.id}" data-i="${i}" aria-label="Done">${x.done?'✅':'⬜'}</button><span class="${x.done?'done':''}" style="flex:1;min-width:0;word-break:break-word">${esc(x.t)}</span><button class="icon" data-act="duty-del" data-r="${r.id}" data-i="${i}" aria-label="Remove">✖</button></div>`).join('')}
+      <div class="row2" style="grid-template-columns:1fr auto"><input id="dt-${r.id}" placeholder="New duty"><button class="btn ghost" data-act="duty-add" data-r="${r.id}">Add</button></div></article>`).join('')}
+    <div class="row"><span></span><button class="btn ghost" data-act="close-sheet">Done</button></div>`);
+}
+function loopSheet(){
+  const cur=currentRole();
+  const duty=cur?cur.duties.find(x=>!x.done):null;
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🔁 Loop brake</h2>
+    <p class="mut small">You are circling again. Come back to now in three small steps.</p>
+    <div class="card soft"><b>1. Say it in one sentence</b><textarea id="loopIn" rows="2" placeholder="The thought, in one sentence…"></textarea><small class="mut">Then stop. You do not have to say more.</small></div>
+    <div class="card soft"><b>2. Name what is in front of you</b><p>${duty?'Now: '+esc(duty.t):'Pick one small duty for your current role.'}</p></div>
+    <div class="card soft"><b>3. Come back to your senses</b><p class="small mut">Name 5 things you can see, 4 you can touch, 3 you can hear. Breathe slowly while you do it.</p></div>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Back to now</button><button class="btn" data-act="loop-park">🅿️ Park the rest</button></div>`);
+}
+
+/* ---------- Thinking patterns: all or nothing, good enough, before I say yes ---------- */
+function aonSheet(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">⚖️ All or nothing</h2>
+    <p class="mut small">Words like always, never, completely or total often mark this kind of thinking. Check it in three steps.</p>
+    <div class="card soft"><b>1. Write the all-or-nothing thought</b><textarea id="aonIn" rows="2" placeholder="For example: I ruined the whole day…"></textarea></div>
+    <div class="card soft"><b>2. Find the middle</b><p class="small mut">Name one part that was done or went right.</p><textarea id="aonMid" rows="2"></textarea></div>
+    <div class="card soft"><b>3. Write the fair version</b><p class="small mut">Keep what is true. Drop the words always and never.</p><textarea id="aonFair" rows="2"></textarea></div>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Done</button><button class="btn" data-act="aon-keep">Keep the fair version</button></div>`);
+}
+function goodSheet(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">✏️ Good enough</h2>
+    <p class="mut small">Perfectionism keeps things from finishing. Check whether it already does its job.</p>
+    <div class="card soft"><b>1. What am I polishing?</b><textarea id="goodWhat" rows="2"></textarea></div>
+    <div class="card soft"><b>2. What is its job?</b><p class="small mut">Write the job in one line. Then say whether it does that job now.</p><textarea id="goodJob" rows="2"></textarea></div>
+    <div class="card soft"><b>3. Decide</b><p class="small mut">If it does the job, stop here. If not, write the one missing piece only.</p><textarea id="goodMissing" rows="2"></textarea></div>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Back</button><button class="btn" data-act="good-keep">It is good enough</button></div>`);
+}
+function yesSheet(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🤝 Before I say yes</h2>
+    <p class="mut small">Saying yes to keep the peace can leave you drained. Pause before you answer.</p>
+    <div class="card soft"><b>1. Who is asking, and what exactly do they want?</b><textarea id="yesAsk" rows="2"></textarea></div>
+    <div class="card soft"><b>2. What do I want?</b><p class="small mut">Write one word: yes, no, or later.</p><textarea id="yesWant" rows="1"></textarea></div>
+    <div class="card soft"><b>3. Write the reply you will send</b><p class="small mut">For example: I cannot this time. Or: I can do it by Friday. Or: Let me check and tell you tomorrow.</p><textarea id="yesReply" rows="2"></textarea></div>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Back</button><button class="btn" data-act="yes-keep">This is my answer</button></div>`);
+}
+
+/* ---------- Talk it through: chat with the same helper and prompt, shown on the Me screen ---------- */
+const TALK={log:[],busy:false};
+function talkCard(){
+  const url=helperUrl();
+  const msgs=TALK.log.map(m=>`<p style="margin:8px 0" class="${m.r==='user'?'mut':''}"><b>${m.r==='user'?'You':'Helper'}:</b> ${esc(m.t)}</p>`).join('')
+    || '<p class="mut small">Write what is on your mind. Take your time.</p>';
+  return `<section class="card" id="talk">
+    <b>💬 Talk it through</b>
+    <p class="mut small">An AI helper, not a therapist. It cannot replace one. If you feel unsafe or might hurt yourself, contact emergency services now, or someone you trust who can be with you.</p>
+    ${url?'':'<p class="mut small">The helper is not connected yet. Save its address on the brain dump screen first.</p>'}
+    <div style="max-height:45vh;overflow:auto">${msgs}</div>
+    <div class="row"><input id="talkIn" placeholder="Write what is going on…" autocomplete="off"><button class="btn" data-act="talk-send" ${TALK.busy?'disabled':''}>${TALK.busy?'…':'Send'}</button></div>
+  </section>`;
+}
+async function talkSend(){
+  const inp=$('#talkIn'); if(!inp) return;
+  const t=inp.value.trim(); if(!t||TALK.busy) return;
+  TALK.log.push({r:'user',t}); inp.value=''; TALK.busy=true; render();
+  const url=helperUrl();
+  if(!url){ TALK.log.push({r:'bot',t:'The helper is not connected yet.'}); TALK.busy=false; render(); return; }
+  const messages=TALK.log.map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}));
+  try{
+    const res=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages})});
+    const data=await res.json();
+    if(!res.ok||!data.reply) throw new Error(data.error||res.status);
+    TALK.log.push({r:'bot',t:data.reply});
+  }catch(err){
+    TALK.log.push({r:'bot',t:'The helper could not answer just now. Nothing you wrote is lost.'});
+  }
+  TALK.busy=false; render();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='talkIn') talkSend();
+});
+/* ---------- Prayers and paralysis helper ---------- */
+const PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+function prayerDay(){ const k=dk(0); return (S.prayers&&S.prayers[k])||{}; }
+function prayerCount(){ const d=prayerDay(); return PRAYERS.filter(x=>d[x]).length; }
+function prayerSheet(){
+  const d=prayerDay();
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🕌 Prayers today</h2>
+    <p class="mut small">One tap each. Missed one? Just tap the next. No catching up needed.</p>
+    <div class="row2">${PRAYERS.map(x=>`<button class="btn ${d[x]?'':'ghost'}" data-act="prayer-toggle" data-p="${x}">${d[x]?'✅ ':''}${x}</button>`).join('')}</div>
+    <div class="row"><span></span><button class="btn ghost" data-act="close-sheet">Done</button></div>`);
+}
+function freezeSheet(){
+  const d=prayerDay();
+  const nextP=PRAYERS.find(x=>!d[x]);
+  const t=S.tasks.find(x=>x.day==='today'&&!x.done);
+  let body, btn;
+  if(nextP){ body=`The next prayer is <b>${nextP}</b>.`; btn=`<button class="btn" data-act="prayer-toggle" data-p="${nextP}">✅ ${nextP} done</button>`; }
+  else if(t){ body=`<b style="word-break:break-word">${esc(t.text)}</b>`; btn=`<button class="btn" data-act="task-done" data-id="${t.id}">✅ Done</button>`; }
+  else { body='Nothing is pressing right now. Breathe. That is enough.'; btn=`<button class="btn ghost" data-act="breath">🌬️ Breathe</button>`; }
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">🧊 Feeling paralyzed?</h2>
+    <p class="mut small">You do not need the whole list. Only this one thing.</p>
+    <div class="card soft">${body}</div>
+    <p class="small mut">Take one breath first. Then start the smallest move, even if it is just standing up.</p>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Not yet</button>${btn}</div>`);
+}
+
+/* ---------- Render ---------- */
+function render(){
+  document.documentElement.className=S.theme==='system'?'':S.theme;
+  const pend=S.items.filter(i=>i.kind==='file'&&i.placed===false).length;
+  const tabs=[['home','🏠','Home'],['plan','🗓️','Plan'],['rooms','🗂️','Rooms'],['inbox','📥','Inbox'],['more','⋯','More']];
+  const cur=navOf[V.view]||'home';
+  $('#nav').innerHTML=tabs.map(([k,ic,l])=>`<button data-act="nav" data-to="${k}" class="${cur===k?'on':''}" aria-label="${l}"><span>${ic}</span><small>${l}</small>${k==='inbox'&&pend?`<i>${pend}</i>`:''}</button>`).join('');
+  const map={home:vHome,dump:vDump,breathe:vBreathe,plan:vPlan,rooms:vRooms,room:vRoom,me:vMe,section:vSection,inbox:vInbox,videos:vVideos,wish:vWish,search:vSearch,more:vMore};
+  $('#main').innerHTML=(map[V.view]||vHome)();
+  if(V.view==='search') renderSearch();
+  if(V.view==='dump') setTimeout(drawLines,0);
+  loadThumbs();
+}
+
+/* ---------- Clicks ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const d=b.dataset, a=d.act;
+  switch(a){
+    case 'nav':
+      stopTimers(); clearTimeout(DUMP_T);
+      if(d.to==='dump'){ /* keep the current dump */ }
+      V.view=d.to; V.sub='All'; V.vf='all';
+      window.scrollTo(0,0); render(); break;
+    case 'back':
+      V.view=V.room?'room':'rooms'; window.scrollTo(0,0); render(); break;
+    case 'room': V.view='room'; V.room=d.room; window.scrollTo(0,0); render(); break;
+    case 'open-sec': V.view='section'; V.sec=d.sec; V.sub='All'; window.scrollTo(0,0); render(); break;
+    case 'me-sec': V.view='section'; V.sec=d.sec; V.room='me'; V.sub='All'; window.scrollTo(0,0); render(); break;
+    case 'sub': V.sub=d.sub; render(); break;
+    case 'vf': V.vf=d.vf; render(); break;
+    case 'pl': V.pl=d.pl; window.scrollTo(0,0); render(); break;
+
+    /* brain dump */
+    case 'drop': dropThought(); break;
+    case 'help-send': helperSend(); break;
+    case 'help-url-save': helperSaveUrl(); break;
+    case 'dump-more': { clearTimeout(DUMP_T); const i=$('#dIn'); const ab=$('#askBox'); if(ab) ab.innerHTML=''; i&&i.focus(); break; }
+    case 'dump-review': {
+      clearTimeout(DUMP_T);
+      if(!DUMP.items.length) return toast('Drop something first');
+      DUMP.rv=0; DUMP.done=false; render(); break;
+    }
+    case 'rv': {
+      if(d.keep==='park'){ DUMP.parking=true; parkSheet(DUMP.items[DUMP.rv]?DUMP.items[DUMP.rv].text:''); break; }
+      advanceRv(d.keep==='1'?'keep':'let'); break;
+    }
+    case 'dump-new': DUMP={items:[],rv:-1,done:false}; render(); break;
+    case 'breath': closeSheet(); V.view='breathe'; render(); setTimeout(startBreath,0); break;
+    case 'breath-stop': stopTimers(); V.view='home'; render(); break;
+
+    /* home + plan */
+    case 'stuck': stuckSheet(); break;
+    case 'stuck-go': {
+      const n=$('#stuckIn').value.trim(); if(!n) return toast('Write the task name first');
+      S.tasks.push({id:uid(),text:n,day:'today',est:15,done:false,ts:new Date().toISOString(),
+        steps:[{t:'Open what you need for “'+n+'”',done:false},
+               {t:'Set a 5-minute timer and only work until it rings',done:false},
+               {t:'Write down the very next action',done:false}]});
+      save(); closeSheet(); V.view='plan'; V.pl='today'; toast('Shrunk into 3 small steps'); render(); break;
+    }
+    case 'start-small': startSmall(); break;
+    case 'plan-add': {
+      const t=$('#tIn').value.trim(); if(!t) return toast('Write the task first');
+      S.tasks.push({id:uid(),text:t,day:V.pl==='later'?'week':(V.pl||'today'),est:+$('#tEst').value||30,done:false,steps:[],ts:new Date().toISOString()});
+      save(); render(); break;
+    }
+    case 'task-done': {
+      const t=S.tasks.find(x=>x.id===d.id);
+      if(t){ t.done=!t.done; t.carried=false; save(); }
+      closeSheet(); render(); break;
+    }
+    case 'task-del': { S.tasks=S.tasks.filter(x=>x.id!==d.id); save(); render(); break; }
+    case 'step-toggle': {
+      const t=S.tasks.find(x=>x.id===d.id);
+      if(t&&t.steps[+d.i]){ t.steps[+d.i].done=!t.steps[+d.i].done; save(); render(); }
+      break;
+    }
+    case 'goal-add': {
+      const n=$('#gName').value.trim(); if(!n) return toast('Write the goal first');
+      S.goals.push({id:uid(),name:n,date:$('#gDate').value||'',steps:[]}); save(); render(); break;
+    }
+    case 'goal-del': { S.goals=S.goals.filter(g=>g.id!==d.id); save(); render(); break; }
+    case 'goal-step-add': {
+      const g=S.goals.find(x=>x.id===d.id);
+      const inp=$('#ms-'+d.id); const t=inp?inp.value.trim():'';
+      if(!g||!t) return toast('Write the next milestone');
+      g.steps.push({t,done:false}); save(); render(); break;
+    }
+    case 'goal-step': {
+      const g=S.goals.find(x=>x.id===d.id);
+      if(g&&g.steps[+d.i]){ g.steps[+d.i].done=!g.steps[+d.i].done; save(); render(); }
+      break;
+    }
+    case 'habit-add': {
+      const n=$('#hName').value.trim(); if(!n) return toast('Write the habit first');
+      S.habits.push({id:uid(),name:n,done:{}}); save(); render(); break;
+    }
+    case 'habit-toggle': {
+      const h=S.habits.find(x=>x.id===d.id); if(!h) break;
+      h.done=h.done||{}; const k=dk(0);
+      if(h.done[k]) delete h.done[k]; else h.done[k]=true;
+      save(); render(); break;
+    }
+    case 'habit-del': { S.habits=S.habits.filter(h=>h.id!==d.id); save(); render(); break; }
+
+    /* me */
+    case 'dump-open': dumpSheet(d.k); break;
+    case 'dump-save': saveDump(d.k,false); break;
+    case 'dump-letgo': saveDump(d.k,true); break;
+    case 'body': {
+      const k=dk(0); S.body=S.body||{}; S.body[k]=S.body[k]||{};
+      S.body[k][d.k]=!S.body[k][d.k]; save(); render(); break;
+    }
+    case 'checkin': {
+      S.checkins.push({ts:new Date().toISOString(),v:+d.v});
+      S.checkins=S.checkins.slice(-30); save(); toast('Energy logged'); render(); break;
+    }
+    case 'time-open': timeSheet(); break;
+    case 'tc-start': {
+      const task=$('#tcTask').value.trim()||'Task';
+      const est=+$('#tcEst').value; if(!est) return toast('Guess a number of minutes');
+      TC={task,est,start:Date.now()}; tcRunning(); break;
+    }
+    case 'tc-stop': {
+      if(!TC) break;
+      const act=Math.max(1,Math.round((Date.now()-TC.start)/60000));
+      S.timechecks.unshift({task:TC.task,est:TC.est,act,ts:new Date().toISOString()});
+      S.timechecks=S.timechecks.slice(0,20);
+      const msg='You guessed '+TC.est+' min. It took '+act+' min.';
+      TC=null; save(); closeSheet(); toast(msg); render(); break;
+    }
+    case 'focus-open': focusSheet(); break;
+    case 'ft-toggle': ftToggle(); focusSheet(); break;
+    case 'ft-reset': { ftStop(); FT.left=1500; focusSheet(); break; }
+    case 'thought-check': thoughtCheckSheet(); break;
+
+    /* inbox, videos, wishes, settings */
+    case 'place': { const i=findEntry(d.id); if(i){i.placed=true; save(); toast('Placed in '+secOf(i.sec).name); render();} break; }
+    case 'place-all': {
+      S.items.forEach(i=>{ if(i.kind==='file'&&i.placed===false) i.placed=true; });
+      save(); toast('All placed'); render(); break;
+    }
+    case 'video-add': {
+      const url=$('#vUrl').value.trim();
+      if(!url) return toast('Paste a link first');
+      const title=$('#vTitle').value.trim(), note=$('#vNote').value.trim();
+      const g=suggest(title+' '+note+' '+url,'video/link');
+      S.items.unshift({id:uid(),kind:'video',url,title:title||(platOf({url})+' video'),note,sec:g.sec,sub:g.sub,placed:true,ts:new Date().toISOString()});
+      save(); toast('Saved to '+secOf(g.sec).name); render(); break;
+    }
+    case 'wish-add': {
+      const name=$('#wName').value.trim();
+      if(!name) return toast('Write what you want first');
+      S.items.unshift({id:uid(),kind:'wish',name,price:+$('#wPrice').value||0,pri:$('#wPri').value,
+        link:$('#wLink').value.trim(),bought:false,sec:'wishlist',sub:'',placed:true,ts:new Date().toISOString()});
+      save(); render(); break;
+    }
+    case 'wish-bought': { const w=findEntry(d.id); if(w){w.bought=!w.bought; save(); render();} break; }
+    case 'pin': { const t=findEntry(d.id); if(t){t.pinned=!t.pinned; save(); render();} break; }
+    case 'toggle-done': { const t=findEntry(d.id); if(t){t.done=!t.done; save(); render();} break; }
+    case 'del': del(d.id); break;
+    case 'undo': undo(); break;
+    case 'sec-add': {
+      const t=$('#secAdd').value; if(!t.trim()) return;
+      addThought(t,V.sec,V.sub); render(); break;
+    }
+    case 'settings': openSettings(); break;
+    case 'add-sub-quick': openSettings(); break;
+    case 'add-sub': {
+      const name=$('#newSub').value.trim(); if(!name) return toast('Type a subsection name');
+      const sec=$('#newSubSec').value;
+      if(subsOf(sec).includes(name)) return toast('That subsection already exists');
+      S.subs[sec]=[...subsOf(sec),name]; save(); toast('Added '+name); render(); openSettings(); break;
+    }
+    case 'export': {
+      const txt=exportText(); $('#exp').value=txt;
+      try{ navigator.clipboard.writeText(txt).then(()=>toast('Backup copied')); }catch(err){ $('#exp').select(); }
+      break;
+    }
+    case 'import': importText(); break;
+    case 'clear-all': confirmClear(); break;
+    case 'confirm-clear': { S=freshState(); save(); clearFiles(); closeSheet(); toast('Everything erased'); render(); break; }
+    case 'park-open': parkSheet(''); break;
+    case 'park-type': { const keep=($('#parkText')||{}).value||''; PARK_TYPE=d.t; parkSheet(keep); break; }
+    case 'park-save': {
+      const text=(($('#parkText')||{}).value||'').trim(); if(!text) return toast('Write the thought first');
+      const p={id:uid(),text,type:PARK_TYPE,ts:new Date().toISOString()};
+      if(PARK_TYPE==='task'){ const tid=($('#parkTask')||{}).value; if(!tid) return toast('Add a task in Plan first, or pick another way'); p.taskId=tid; }
+      if(PARK_TYPE==='date'){ const dt=($('#parkDate')||{}).value; if(!dt) return toast('Pick a date'); p.date=dt; }
+      const wasParking=DUMP.parking; DUMP.parking=false;
+      S.parked.unshift(p); save(); closeSheet();
+      toast('Parked. It waits for its time 🅿️');
+      if(wasParking) advanceRv('park'); else render();
+      break;
+    }
+    case 'park-think': { const p=S.parked.find(x=>x.id===d.id); closeSheet(); thoughtCheckSheet(p?p.text:''); break; }
+    case 'park-task': {
+      const p=S.parked.find(x=>x.id===d.id); if(!p) break;
+      S.tasks.push({id:uid(),text:p.text,day:'today',est:30,done:false,steps:[],ts:new Date().toISOString()});
+      S.parked=S.parked.filter(x=>x.id!==d.id); save(); closeSheet(); toast('Added to Today ✅'); render(); break;
+    }
+    case 'park-let': { S.parked=S.parked.filter(x=>x.id!==d.id); save(); closeSheet(); toast('Let go 🕊️'); render(); break; }
+    case 'worry-open': worrySheet(); break;
+    case 'rt-step': {
+      const r=S.routines.find(x=>x.id===d.r); const x=r&&r.steps[+d.i];
+      if(!x) break;
+      x.done=!x.done; x.skip=false; save();
+      if(r.steps.every(y=>y.done||y.skip)) toast(r.name+' routine done 🎉');
+      render(); break;
+    }
+    case 'rt-skip': {
+      const r=S.routines.find(x=>x.id===d.r); const x=r&&r.steps[+d.i];
+      if(x){ x.skip=true; save(); render(); }
+      break;
+    }
+    case 'rt-add': {
+      const r=S.routines.find(x=>x.id===d.r); const inp=$('#rs-'+d.r); const t=inp?inp.value.trim():'';
+      if(!r||!t) return toast('Write the tiny step first');
+      r.steps.push({t,done:false,skip:false}); save(); render(); break;
+    }
+    case 'rt-new': {
+      const n=($('#rtName').value||'').trim(); if(!n) return toast('Name the routine first');
+      S.routines.push({id:uid(),name:n,steps:[]}); save(); render(); break;
+    }
+    case 'rt-del': { S.routines=S.routines.filter(x=>x.id!==d.r); save(); render(); break; }
+    case 'now-role': S.nowRole=d.r; save(); render(); break;
+    case 'duty-done': {
+      const r=S.roles.find(x=>x.id===d.r); const x=r&&r.duties[+d.i];
+      if(x){ x.done=!x.done; save(); render(); }
+      break;
+    }
+    case 'roles-open': rolesSheet(); break;
+    case 'duty-toggle': {
+      const r=S.roles.find(x=>x.id===d.r); const x=r&&r.duties[+d.i];
+      if(x){ x.done=!x.done; save(); render(); rolesSheet(); }
+      break;
+    }
+    case 'duty-del': {
+      const r=S.roles.find(x=>x.id===d.r);
+      if(r){ r.duties.splice(+d.i,1); save(); render(); rolesSheet(); }
+      break;
+    }
+    case 'duty-add': {
+      const r=S.roles.find(x=>x.id===d.r); const inp=$('#dt-'+d.r); const t=inp?inp.value.trim():'';
+      if(!r||!t) return toast('Write the duty first');
+      r.duties.push({t,done:false}); save(); render(); rolesSheet(); break;
+    }
+    case 'talk-send': talkSend(); break;
+    case 'aon-open': aonSheet(); break;
+    case 'good-open': goodSheet(); break;
+    case 'yes-open': yesSheet(); break;
+    case 'aon-keep': toast('Kept the fair version. Read it when the thought comes back.'); closeSheet(); break;
+    case 'good-keep': toast('Good enough is finished. Send it or submit it.'); closeSheet(); break;
+    case 'yes-keep': toast('Your answer is yours. You chose it.'); closeSheet(); break;
+    case 'loop-open': loopSheet(); break;
+    case 'loop-park': { const tx=($('#loopIn')||{}).value||''; closeSheet(); parkSheet(tx); break; }
+    case 'prayer-open': prayerSheet(); break;
+    case 'freeze-open': freezeSheet(); break;
+    case 'prayer-toggle': {
+      const k=dk(0); S.prayers=S.prayers||{}; S.prayers[k]=S.prayers[k]||{};
+      S.prayers[k][d.p]=!S.prayers[k][d.p]; save(); prayerSheet(); render(); break;
+    }
+    case 'close-sheet': closeSheet(); break;
+  }
+});
+
+/* ---------- Settings, backup ---------- */
+function openSettings(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">⚙️ Settings</h2>
+  <label class="small mut">Theme</label>
+  <select data-chg="theme">
+    <option value="system" ${S.theme==='system'?'selected':''}>Match phone</option>
+    <option value="dark" ${S.theme==='dark'?'selected':''}>Dark</option>
+    <option value="light" ${S.theme==='light'?'selected':''}>Light</option>
+  </select>
+  <label class="small mut">Currency for wishlist prices</label>
+  <input value="${esc(S.cur)}" data-chg="cur" maxlength="6">
+  <label class="small mut">Worry time (a 15-minute window each day)</label>
+  <input type="time" value="${esc(S.worryTime)}" data-chg="worry">
+  <h3>Add a subsection</h3>
+  <div class="row2"><select id="newSubSec">${secOpts('')}</select><input id="newSub" placeholder="e.g. Running"></div>
+  <div class="row"><span></span><button class="btn" data-act="add-sub">Add subsection</button></div>
+  <h3>Share from TikTok</h3>
+  <div class="share small mut">In TikTok, tap Share, then Copy link, then paste it into Videos. Sharing straight into Mindnest from TikTok's share sheet needs the app installed to your home screen from a hosted address. That step is not part of this preview.</div>
+  <h3>Backup</h3>
+  <p class="small mut">Copies thoughts, links, wishes and plans as text. Files stay on the phone that holds them.</p>
+  <button class="btn ghost" data-act="export">Make backup text</button>
+  <textarea id="exp" rows="3" readonly placeholder="Backup text appears here. Long-press to copy."></textarea>
+  <textarea id="imp" rows="3" placeholder="Paste backup text here to restore"></textarea>
+  <div class="row"><span></span><button class="btn ghost" data-act="import">Restore</button></div>
+  <h3>Danger zone</h3>
+  <div class="row"><span class="small mut">Erases everything on this phone.</span><button class="btn danger" data-act="clear-all">Erase all</button></div>`);
+}
+function exportText(){
+  return JSON.stringify({app:'mindnest',v:2,thoughts:S.thoughts,items:S.items.filter(i=>i.kind!=='file'),subs:S.subs,cur:S.cur,tasks:S.tasks,goals:S.goals,habits:S.habits,checkins:S.checkins,body:S.body,timechecks:S.timechecks,parked:S.parked,worryTime:S.worryTime});
+}
+function importText(){
+  let d; try{ d=JSON.parse($('#imp').value); }catch(e){ return toast('That backup text is not valid'); }
+  if(!d||d.app!=='mindnest') return toast('That is not a Mindnest backup');
+  const f=freshState();
+  S={...f,thoughts:d.thoughts||[],items:d.items||[],cur:d.cur||'EGP',tasks:d.tasks||[],goals:d.goals||[],habits:d.habits||[],checkins:d.checkins||[],body:d.body||{},timechecks:d.timechecks||[],parked:d.parked||[],worryTime:d.worryTime||'20:00'};
+  S.subs=f.subs; Object.assign(S.subs,d.subs||{});
+  save(); closeSheet(); toast('Restored'); render();
+}
+function confirmClear(){
+  sheet(`<h2 style="margin:0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">Erase everything?</h2>
+    <p class="mut">Thoughts, files, videos, plans and wishes on this phone will be removed. Make a backup first.</p>
+    <div class="row2"><button class="btn ghost" data-act="close-sheet">Cancel</button><button class="btn danger" data-act="confirm-clear">Erase</button></div>`);
+}
+
+/* ---------- Files in, changes, typing ---------- */
+async function onFiles(files){
+  if(!files.length) return;
+  for(const f of files){
+    const sg=suggest('',f.type,f.name);
+    const inRW=V.view==='section'&&V.sec==='readwhen';
+    const it={id:uid(),kind:'file',name:f.name,mime:f.type||'application/octet-stream',size:f.size,
+      fileKey:uid(),sec:inRW?'readwhen':sg.sec,sub:inRW?((V.sub&&V.sub!=='All')?V.sub:subsOf('readwhen')[0]):sg.sub,confident:sg.confident,placed:inRW,ts:new Date().toISOString()};
+    try{ await putFile(it.fileKey,f); }catch(e){ it.fileKey=''; }
+    S.items.push(it);
+  }
+  save(); toast(files.length+(files.length>1?' files':' file')+' added to Inbox'); render();
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='fileIn'){ const files=Array.from(t.files||[]); t.value=''; onFiles(files); return; }
+  const k=t.dataset.chg; if(!k) return;
+  if(k==='theme'){ S.theme=t.value; save(); render(); return; }
+  if(k==='cur'){ S.cur=t.value.trim()||'EGP'; save(); render(); return; }
+  if(k==='worry'){ S.worryTime=t.value||'20:00'; save(); render(); return; }
+  if(k==='taskday'){
+    const tk=S.tasks.find(x=>x.id===t.dataset.id);
+    if(tk){ tk.day=t.value; tk.carried=false; save(); render(); }
+    return;
+  }
+  const en=findEntry(t.dataset.id); if(!en) return;
+  if(k==='sec'){ en.sec=t.value; en.sub=subsOf(t.value)[0]||''; }
+  if(k==='sub'){ en.sub=t.value; }
+  save(); render();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='dIn'){ e.preventDefault(); dropThought(); }
+  if(e.key==='Enter'&&e.target.id==='tIn'){ e.preventDefault(); document.querySelector('[data-act="plan-add"]')?.click(); }
+});
+document.addEventListener('input',e=>{ if(e.target.id==='q') renderSearch(); });
+
+/* ---------- Start ---------- */
+S=load()||freshState();
+{ const f=freshState(); S.subs=S.subs||{}; for(const s of SECTIONS) if(!S.subs[s.id]) S.subs[s.id]=[...f.subs[s.id]]; }
+['tasks','goals','habits','checkins','timechecks','parked'].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; });
+if(!S.body) S.body={};
+if(!S.worryTime) S.worryTime='20:00';
+if(!Array.isArray(S.routines)) S.routines=defaultRoutines();
+if(!Array.isArray(S.roles)) S.roles=defaultRoles();
+if(!S.nowRole) S.nowRole='student';
+if(!S.prayers) S.prayers={};
+rollover();
+dbOpen().catch(()=>{}).finally(render);
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
